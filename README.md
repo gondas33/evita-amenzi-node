@@ -18,7 +18,7 @@ npm install evita-amenzi
 
 ## Get a key
 
-Create an account at [api.evita-amenzi.ro/portal/signup](https://api.evita-amenzi.ro/portal/signup?src=npm&lang=en). You get the key as soon as you confirm your email. The test plate `B123ABC` is free on every key, also with an empty balance.
+Create an account at [api.evita-amenzi.ro/portal/signup](https://api.evita-amenzi.ro/portal/signup?src=npm&lang=en). The key comes by email. The test plate `B123ABC` is free on every key, also with an empty balance.
 
 ## Use
 
@@ -77,7 +77,7 @@ const masina = await new EvitaAmenzi('CHEIA_TA').carDetails('B123ABC');
 console.log(masina.make, masina.model, masina.vin);
 ```
 
-Cheia API o primești pe loc după ce îți faci cont pe [api.evita-amenzi.ro/portal/signup](https://api.evita-amenzi.ro/portal/signup?src=npm). Numărul de test `B123ABC` e gratuit. Prețuri (fără TVA): 0,15 EUR pe interogare reușită, 0,80 EUR pe verificare de acte; căutările fără rezultat nu consumă credite.
+Cheia API vine pe email după ce îți faci cont pe [api.evita-amenzi.ro/portal/signup](https://api.evita-amenzi.ro/portal/signup?src=npm). Numărul de test `B123ABC` e gratuit. Prețuri (fără TVA): 0,15 EUR pe interogare reușită, 0,80 EUR pe verificare de acte; căutările fără rezultat nu consumă credite.
 
 ## License
 
