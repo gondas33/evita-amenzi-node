@@ -20,5 +20,12 @@ jobs:
           registry-url: 'https://registry.npmjs.org'
       - run: npm install --no-audit --no-fund
       - run: npm test
-      - name: Stage on npm
-        run: npx -y npm@12 stage publish --provenance
+      # First release only: an NPM_TOKEN repository secret publishes directly (a new package
+      # cannot have a trusted publisher yet). Delete the secret once the trusted publisher is set;
+      # from then on versions are staged through OIDC and approved on npmjs.com.
+      - name: Publish (token) or stage (trusted publishing)
+        run: |
+          if [ -n "$NODE_AUTH_TOKEN" ]; then npm publish --provenance --access public
+          else unset NODE_AUTH_TOKEN; npx -y npm@12 stage publish --provenance; fi
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
