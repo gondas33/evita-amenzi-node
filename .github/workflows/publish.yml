@@ -1,0 +1,24 @@
+# Publishes to npm when a version tag (1.2.3) is pushed, with provenance.
+# Authentication is npm trusted publishing (OIDC): no token is stored anywhere.
+# The trusted publisher of this package may only stage a version; a maintainer
+# approves it on npmjs.com (Staged packages) with 2FA before it goes live.
+name: Publish
+on:
+  push:
+    tags: ['*.*.*']
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 'lts/*'
+          registry-url: 'https://registry.npmjs.org'
+      - run: npm install --no-audit --no-fund
+      - run: npm test
+      - name: Stage on npm
+        run: npx -y npm@12 stage publish --provenance

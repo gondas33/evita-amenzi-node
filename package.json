@@ -1,0 +1,37 @@
+{
+  "name": "evita-amenzi",
+  "version": "1.0.0",
+  "description": "Client for the Evita Amenzi API: Romanian vehicle data by plate number (VIN, make, model, engine) and RCA, ITP, rovinieta and ARR expiry dates.",
+  "license": "MIT",
+  "author": "Evita Amenzi (https://evita-amenzi.ro)",
+  "homepage": "https://github.com/gondas33/evita-amenzi-node#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gondas33/evita-amenzi-node.git"
+  },
+  "bugs": "https://github.com/gondas33/evita-amenzi-node/issues",
+  "keywords": ["romania", "license plate", "numar inmatriculare", "vehicle data", "vin", "rca", "itp", "rovinieta", "car api", "evita amenzi"],
+  "type": "module",
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/esm/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {"types": "./dist/esm/index.d.ts", "default": "./dist/esm/index.js"},
+      "require": {"types": "./dist/cjs/index.d.ts", "default": "./dist/cjs/index.js"}
+    }
+  },
+  "files": ["dist"],
+  "engines": {"node": ">=18"},
+  "sideEffects": false,
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.json && tsc -p tsconfig.cjs.json && echo '{\"type\":\"commonjs\"}' > dist/cjs/package.json",
+    "test": "npm run build && node --test test/client.test.mjs",
+    "prepublishOnly": "npm test"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.9.2"
+  },
+  "publishConfig": {"access": "public", "provenance": true}
+}
